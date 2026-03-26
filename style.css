@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet Risk Scorer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="header-icon">🔐</div>
+      <h1>Wallet Risk Scorer</h1>
+      <p class="subtitle">Onchain wallet reputation scoring engine · 0–1000 scale</p>
+    </div>
+
+    <div class="card">
+      <span class="section-label">wallet profile</span>
+      <div class="grid3">
+        <div class="field">
+          <label>Wallet age (days)</label>
+          <input type="number" id="age" value="400" min="0" placeholder="e.g. 365" />
+        </div>
+        <div class="field">
+          <label>Total transactions</label>
+          <input type="number" id="txns" value="320" min="0" placeholder="e.g. 500" />
+        </div>
+        <div class="field">
+          <label>Unique protocols</label>
+          <input type="number" id="protocols" value="4" min="0" placeholder="e.g. 5" />
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="field">
+          <label>DeFi interactions</label>
+          <input type="number" id="defi" value="80" min="0" placeholder="e.g. 100" />
+        </div>
+        <div class="field">
+          <label>NFT interactions</label>
+          <input type="number" id="nft" value="10" min="0" placeholder="e.g. 20" />
+        </div>
+        <div class="field">
+          <label>Smart contract calls</label>
+          <input type="number" id="sc" value="25" min="0" placeholder="e.g. 25" />
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Total volume (USD)</label>
+          <input type="number" id="vol" value="50000" min="0" placeholder="e.g. 50000" />
+        </div>
+        <div class="field">
+          <label>Avg tx / day</label>
+          <input type="number" id="tpd" value="1.5" step="0.1" min="0" placeholder="e.g. 1.5" />
+        </div>
+      </div>
+
+      <span class="section-label" style="margin-top:20px;">risk signals</span>
+      <div class="grid2">
+        <div class="toggle-row">
+          <span>Sybil flag</span>
+          <label class="toggle">
+            <input type="checkbox" id="sybil" />
+            <span class="slider-t"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span>Burst activity flag</span>
+          <label class="toggle">
+            <input type="checkbox" id="burst" />
+            <span class="slider-t"></span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="scoreWallet()">
+        <span>Score Wallet</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-card" id="result">
+      <div class="result-header">
+        <div>
+          <div class="score-label">wallet score</div>
+          <div class="score-num" id="score-num">—</div>
+        </div>
+        <span class="risk-badge" id="risk-badge">—</span>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-title">score breakdown</div>
+        <div id="bd-rows"></div>
+      </div>
+
+      <div class="reasoning" id="reasoning"></div>
+
+      <div class="json-block">
+        <div class="json-title">JSON output</div>
+        <pre id="json-out"></pre>
+      </div>
+    </div>
+
+    <footer>
+      Built with Claude · Wallet Risk Engine v1.0
+    </footer>
+
+  </div>
+
+  <script src="js/scorer.js"></script>
+</body>
+</html>
